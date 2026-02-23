@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .page-title{
+        font-size:28px;
+        font-weight:600;
+        margin-bottom:30px;
+        color:#1e293b;
+    }
+
+    .kanban-board{
+        display:grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap:25px;
+    }
+
+    .news-card{
+        background:white;
+        border-radius:18px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.06);
+        overflow:hidden;
+        transition:0.3s;
+        display:flex;
+        flex-direction:column;
+    }
+
+    .news-card:hover{
+        transform:translateY(-6px);
+        box-shadow:0 15px 30px rgba(0,0,0,0.12);
+    }
+
+    .news-image{
+        width:100%;
+        height:170px;
+        object-fit:cover;
+    }
+
+    .news-content{
+        padding:18px;
+        flex:1;
+        display:flex;
+        flex-direction:column;
+    }
+
+    .news-title{
+        font-size:18px;
+        font-weight:600;
+        margin-bottom:10px;
+        color:#111827;
+    }
+
+    .news-description{
+        font-size:14px;
+        color:#6b7280;
+        flex:1;
+        margin-bottom:15px;
+        line-height:1.5;
+    }
+
+    .news-footer{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        font-size:12px;
+        color:#9ca3af;
+    }
+
+    .read-btn{
+        background:#2563eb;
+        color:white;
+        padding:6px 12px;
+        border-radius:8px;
+        font-size:12px;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    .read-btn:hover{
+        background:#1d4ed8;
+    }
+
+</style>
+
+<h3 class="page-title">📰 Yangiliklar</h3>
+
+<div class="kanban-board">
+    {% for davron in news %}
+    <div class="news-card">
+{% if davron.image %}
+        <img src="{{ davron.image.url }}" class="news-image">
+{% endif %}
+        <div class="news-content">
+            <div class="news-title">
+                {{ davron.title }}
+            </div>
+
+            <div class="news-description">
+                {{ davron.description|truncatewords:20 }}
+            </div>
+
+            <div class="news-footer">
+                <span>{{ davron.created_at|date:"d M Y" }}</span>
+                <a href="#" class="read-btn">Batafsil</a>
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

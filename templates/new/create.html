@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .form-container{
+        max-width:500px;
+        margin:40px auto;
+        background:white;
+        padding:30px;
+        border-radius:18px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    .form-title{
+        font-size:22px;
+        font-weight:600;
+        margin-bottom:25px;
+        text-align:center;
+        color:#1e293b;
+    }
+
+    .form-group{
+        display:flex;
+        flex-direction:column;
+        margin-bottom:18px;
+    }
+
+    .form-group label{
+        margin-bottom:6px;
+        font-size:14px;
+        color:#475569;
+        font-weight:500;
+    }
+
+    .form-group input,
+    .form-group textarea{
+        padding:10px 12px;
+        border-radius:10px;
+        border:1px solid #e2e8f0;
+        font-size:14px;
+        transition:0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus{
+        outline:none;
+        border-color:#2563eb;
+        box-shadow:0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .submit-btn{
+        width:100%;
+        padding:12px;
+        background:#2563eb;
+        border:none;
+        color:white;
+        font-weight:600;
+        border-radius:12px;
+        cursor:pointer;
+        transition:0.3s;
+        margin-top:10px;
+    }
+
+    .submit-btn:hover{
+        background:#1d4ed8;
+    }
+
+</style>
+
+<div class="form-container">
+
+    <div class="form-title">📝 Create New News</div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea name="description" id="description" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Save
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}
